@@ -1,3 +1,2 @@
-// Add the dedicated AgroLink Supabase URL and publishable key when provisioning the live database.
-// Never use a service_role or secret key here.
-window.AGROLINK_CONFIG = {url:"",key:""};
+// AgroLink public client configuration. Never use service_role or secret keys here.
+window.AGROLINK_CONFIG = {"url":"https://ydlxmpbujvnroggtcspa.supabase.co","key":"sb_publishable_2UmSSOeKwehX_lukolVs2A_UbdXdIAA"};
