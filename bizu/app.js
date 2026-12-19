@@ -27,10 +27,10 @@ const heart='<svg viewBox="0 0 24 24"><path d="M12 21S2 15 2 8.4C2 2.6 9 1 12 6 
 let fav=JSON.parse(localStorage.bizuFav||'[]'),prices=JSON.parse(localStorage.bizuPrice||'{}'),type=0,color=0,order=0,max=0
 const wa='https://wa.me/995595886633',money=p=>prices[p.i]?prices[p.i]+' ₾ · შენახული ფასი':'ფასი მოთხოვნით ↗',photo=p=>'<img src="'+src(views[p.i][0])+'" alt="'+types[p.t]+' '+p.n+'">'
 function counter(){$('#likes').innerHTML=heart+(fav.length?'<sup>'+fav.length+'</sup>':'')}
-function toggle(i){fav=fav.includes(i)?fav.filter(j=>j!==i):[...fav,i];localStorage.bizuFav=JSON.stringify(fav);counter();if(location.hash==='#saved')grid();else document.querySelectorAll('[data-i="'+i+'"]').forEach(el=>{el.classList.toggle('yes',fav.includes(i));el.setAttribute('aria-pressed',fav.includes(i))})}
+function toggle(i){fav=fav.includes(i)?fav.filter(j=>j!==i):[...fav,i];localStorage.bizuFav=JSON.stringify(fav);counter();savedFX(i);if(location.hash==='#saved')grid();else document.querySelectorAll('[data-i="'+i+'"]').forEach(el=>{el.classList.toggle('yes',fav.includes(i));el.setAttribute('aria-pressed',fav.includes(i))})}
 function like(p,detail=false){return '<button class="'+(detail?'pill':'heart')+(fav.includes(p.i)?' yes':'')+'" data-i="'+p.i+'" aria-label="რჩეულები" aria-pressed="'+fav.includes(p.i)+'" onclick="toggle('+p.i+')">'+heart+(detail?' რჩეულები':'')+'</button>'}
 const ask=p=>wa+'?text='+encodeURIComponent('გამარჯობა, მაინტერესებს ამ ფოტოზე გამოსახული სამკაული ('+colors[p.c]+' '+types[p.t]+'). რა ღირს და გაქვთ თუ არა მარაგში? '+p.id)
-function cards(list){return list.map(p=>`<article><a href="#item-${p.i}"><div class="pic">${photo(p)}</div><h3>${p.n}</h3><div class="caption">${types[p.t]} · ${dot(p.c)} ${colors[p.c]}</div></a>${like(p)}<a class="caption" href="${prices[p.i]?'#item-'+p.i:ask(p)}"><span>${money(p)}</span></a></article>`).join('')}
+function cards(list){return list.map(p=>`<article><a href="#item-${p.i}"><div class="pic">${photo(p)}<img alt="" loading="lazy" class="other" src="${src(views[p.i][1])}"><span class="inspect">დეტალები &nbsp; ↗</span></div><h3>${p.n}</h3><div class="caption">${types[p.t]} · ${dot(p.c)} ${colors[p.c]}</div></a>${like(p)}<a class="caption" href="${prices[p.i]?'#item-'+p.i:ask(p)}"><span>${money(p)}</span></a></article>`).join('')}
 function reset(){type=color=max=order=0;render()}
 function grid(){
 let arr=sequence.map(i=>data[i]).filter(p=>(location.hash!=='#saved'||fav.includes(p.i))&&(!type||p.t===type)&&(!color||p.c===color||(color===6&&p.img===27&&p.t===3))&&(!max||prices[p.i]<=max))
@@ -62,7 +62,7 @@ let slide=0,current=0
 function change(k){
  slide=(k+3)%3
  let hero=$('.hero')
- hero.className='hero look'+slide
+ hero.className='hero look'+slide; if(!quiet.matches)hero.querySelector('h1').animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:410,easing:'ease-out'})
  $('#headline').innerHTML=['Color <i>Diary</i>','Blue <i>Notes</i>','Rouge <i>Edit</i>'][slide]
  $('#subtitle').textContent=['ქართული ხელნაკეთი სამკაულები','ფირუზისფერი დეტალები','წითელი აქცენტები'][slide]
  $('#go').onclick=()=>{type=0;max=0;color=[0,2,7][slide]}
@@ -74,7 +74,7 @@ function view(i,j){
  document.querySelectorAll('.thumbs button').forEach((b,k)=>b.setAttribute('aria-pressed',current===k))
  $('#position').textContent=(current+1)+' / '+list.length
 }
-function zoom(){modal('<img class="zoom" alt="სამკაულის ახლო ხედი" src="'+$('#large').src+'">')}
+
 const album=['p114','p44','p106','p117','p110','p45','p119','p113','p48','p111','p51','p108','p112','p46','p47','p109','p118','p116','p107','p115','p2','p49','p1','p42','p3','p50','p4','p43','p0',14,17,15,26,10,18,20,16,27,11,19]
 function albumGrid(items){return items.map((img,i)=>`<button class="shot" aria-label="ფოტოს ნახვა ${i+1}" onclick="openAlbum(${i})"><img loading="lazy" src="${src(img)}" alt="BIZU · კოლექცია ${i+1}"></button>`).join('')}
 function albumSection(full){return `<section class="wrap album">${full?back:''}<div class="row"><h2>გალერეა <em>(${album.length})</em></h2>${full?'<small>BIZU / LOOKBOOK</small>':'<a class="under" href="#gallery">ყველა ფოტო →</a>'}</div><div class="grid">${albumGrid(full?album:album.slice(0,6))}</div></section>`}
@@ -87,17 +87,17 @@ function openAlbum(index){
  im.ontouchend=e=>{let dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>38)openAlbum(albumIndex-Math.sign(dx))}
 }
 dlg.addEventListener('keydown',e=>{if($('.viewer')&&['ArrowLeft','ArrowRight'].includes(e.key))openAlbum(albumIndex+(e.key==='ArrowLeft'?-1:1))})
-function render(){
+function drawPage(){
 dlg.close();let r=location.hash.slice(1),p=data.find(x=>r==='item-'+x.i);document.title='BIZU · '+(p?.n||'ქართული სამკაულები')
 if(r==='gallery'){main.innerHTML=albumSection(true);return}
 if(p){
 main.innerHTML=`<section class="wrap detail">${back} <span class="crumb"> / &nbsp; ${types[p.t]} &nbsp; / &nbsp; ${p.n}</span>
 <div class="split"><div class="gallery"><div class="thumbs">${views[p.i].map((img,j)=>`<button aria-label="ფოტო ${j+1}" onclick="view(${p.i},${j})"><img src="${src(img)}" alt=""></button>`).join('')}</div>
-<div class="stage"><button class="enlarge" aria-label="გადიდება" onclick="zoom()"><img id="large" alt="${p.n}"></button><div class="pager"><button aria-label="წინა ფოტო" onclick="view(${p.i},current-1)">‹</button><span id="position"></span><button aria-label="შემდეგი ფოტო" onclick="view(${p.i},current+1)">›</button></div></div></div>
+<div class="stage"><button class="enlarge" aria-label="გადიდება" onclick="bigPhoto()"><img id="large" alt="${p.n}"></button><div class="pager"><button aria-label="წინა ფოტო" onclick="view(${p.i},current-1)">‹</button><span id="position"></span><button aria-label="შემდეგი ფოტო" onclick="view(${p.i},current+1)">›</button></div></div></div>
 <div class="story"><small>BIZU &nbsp; / &nbsp; ${types[p.t]}</small><h1>${p.n}</h1><div class="spec">${dot(p.c)} ${colors[p.c]} &nbsp; · &nbsp; ${p.s?'სადღესასწაულო':'ყოველდღიური'}</div><p>${p.d}</p>
 <strong>${prices[p.i]?money(p):'ფასი მოთხოვნით'}</strong>
 <div class="actions"><a class="btn" href="${ask(p)}">იკითხე ფასი · WhatsApp ↗</a>${like(p,true)}</div>
-<details><summary>ფასი და ხელმისაწვდომობა</summary>ფასი და მარაგი დააზუსტე BIZU-სთან. შენახული თანხა მხოლოდ შენს მოწყობილობაზე გამოჩნდება.<br><button class="under" onclick="price(${p.i})">${prices[p.i]?'შენახული ფასის შეცვლა':'დადასტურებული ფასის შენახვა'}</button></details>
+<button class="mix" onclick="studio(${p.i})"><i></i> შექმენი კოლაჟი ამ სამკაულით</button><details><summary>ფასი და ხელმისაწვდომობა</summary>ფასი და მარაგი დააზუსტე BIZU-სთან. შენახული თანხა მხოლოდ შენს მოწყობილობაზე გამოჩნდება.<br><button class="under" onclick="price(${p.i})">${prices[p.i]?'შენახული ფასის შეცვლა':'დადასტურებული ფასის შენახვა'}</button></details>
 <details><summary>მაღაზია და კონტაქტი</summary>გალერია თბილისი · პირველი სართული<br><a class="under" href="tel:+995595886633">595 88 66 33</a></details>
 <a href="${p.id}">ორიგინალი ფოტო · Facebook ↗</a></div></div></section><section class="wrap related"><div class="row"><h2>შეიძლება მოგეწონოს</h2></div><div class="grid">${cards(data.filter(a=>a!==p).sort((a,b)=>affinity(p,b)-affinity(p,a)).slice(0,6))}</div></section>`
 view(p.i,0)
@@ -107,4 +107,93 @@ if(['contact','about'].includes(r)){main.innerHTML=`<section class="wrap">${back
 main.innerHTML=(r?'':`<section class="hero"><small>BIZU JEWELRY</small><h1 id="headline"></h1><p id="subtitle"></p><div class="actions"><a href="#all" id="go" class="btn">ნახე კოლექცია <b>→</b></a><button class="under" onclick="guide()">✧ შემირჩიე სამკაული</button></div><div class="pager"><button aria-label="წინა ბანერი" onclick="change(slide-1)">‹</button><span id="step"></span><button aria-label="შემდეგი ბანერი" onclick="change(slide+1)">›</button></div></section>`)+`<section class="wrap"><div class="row"><h2>${r==='saved'?'რჩეულები':'კოლექცია'} <em id="count"></em></h2><div class="tools"><button onclick="filters()"><svg viewBox="0 0 24 24"><path d="M2 7h6m4 0h10M2 17h12m4 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></svg><span id="f"></span></button><select aria-label="დალაგება" onchange="order=+this.value;grid()"><option value="0">დალაგება</option><option value="1">ფასი ↑ ზრდადობით</option><option value="-1">ფასი ↓ კლებადობით</option></select></div></div><div class="bar"><div class="filters" id="tabs"></div><div id="swatches"></div></div><p class="note" id="note"></p><div class="grid" id="results"></div><p class="note caption">კონცეფციის დემო · მოდელების სახელები პირობითია. კატალოგის ფოტოები — BIZU. მთავარი ბანერი შექმნილია AI-ით. ფასი და მარაგი დააზუსტე მაღაზიასთან.</p></section>`
 if(!r){change(slide);main.insertAdjacentHTML('beforeend',albumSection(false))}$('.tools select').value=order;grid()
 }
+const quiet=matchMedia('(prefers-reduced-motion:reduce)')
+let timer,edition=0,picks=[],paper=0
+function notice(text){
+ clearTimeout(timer);let el=$('#toast');el.textContent=text;el.classList.add('up')
+ timer=setTimeout(()=>el.classList.remove('up'),2300)
+}
+function savedFX(i){
+ const active=fav.includes(i)
+ notice(active?'♡  დაემატა რჩეულებს':'წაიშალა რჩეულებიდან')
+ if(!active||quiet.matches)return
+ const el=document.querySelector('[data-i="'+i+'"]')
+ if(!el)return
+ const a=el.getBoundingClientRect(),b=$('#likes').getBoundingClientRect()
+ if(b.bottom<0)return
+ const flying=document.createElement('span')
+ flying.innerHTML=heart;flying.className='fly';document.body.append(flying)
+ let x=a.left+a.width/2-12,y=a.top+a.height/2-12
+ flying.animate([{transform:`translate(${x}px,${y}px) scale(.6)`},{transform:`translate(${(x+b.left)/2}px,${y*.36}px) scale(1.25)`},{transform:`translate(${b.left}px,${b.top}px) scale(.45)`}],{duration:570,easing:'ease-in-out'}).onfinish=()=>flying.remove()
+}
+function reading(){
+ let distance=document.documentElement.scrollHeight-innerHeight
+ $('#progress').style.transform='scaleX('+(distance>0?Math.min(1,Math.max(0,scrollY/distance)):0)+')'
+}
+addEventListener('scroll',reading,{passive:true});addEventListener('resize',reading)
+function inspectDetail(){
+ const img=$('#large'),lens=document.createElement('div')
+ lens.className='lens';$('.stage').append(lens)
+ img.onpointermove=e=>{
+ if(e.pointerType!=='mouse')return
+ const r=img.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top
+ const scale=Math.max(r.width/img.naturalWidth,r.height/img.naturalHeight)*2.3
+ const w=img.naturalWidth*scale,h=img.naturalHeight*scale
+ Object.assign(lens.style,{display:'block',left:x+'px',top:y+'px',backgroundImage:'url("'+img.src+'")',backgroundSize:w+'px '+h+'px',backgroundPosition:(78-w/2-(x-r.width/2)*2.3)+'px '+(78-h/2-(y-r.height/2)*2.3)+'px'})
+ }
+ img.onpointerleave=()=>lens.style.display='none'
+}
+function bigPhoto(){
+ modal('<div class="macro"><button aria-label="მასშტაბის შეცვლა"><img src="'+$('#large').src+'" alt="სამკაულის დეტალი"></button><div>შეეხე ფოტოს გასადიდებლად</div></div>')
+ const button=$('.macro button'),img=button.firstChild
+ function origin(e){const b=button.getBoundingClientRect();img.style.transformOrigin=100*(e.clientX-b.left)/b.width+'% '+100*(e.clientY-b.top)/b.height+'%'}
+ button.onclick=e=>{origin(e);let z=button.classList.toggle('magnified');$('.macro div').textContent=z?'შეეხე საწყის ზომაზე დასაბრუნებლად':'შეეხე ფოტოს გასადიდებლად'}
+ button.onpointermove=origin
+}
+const mixButton='<button class="mix" onclick="studio()"><i></i> ჩემი კოლაჟი</button>'
+function studio(seed){
+ picks=[...new Set([...(seed===undefined?[]:[seed]),...fav.slice().reverse(),0,1,3,4,12])].slice(0,3)
+ paper=0
+ modal(`<div class="atelier"><small>BIZU &nbsp; / &nbsp; STUDIO</small><h2>ჩემი კოლაჟი</h2><p>სამი ფოტო შეარჩიე და შენს ფერებში გააფორმე.</p><div class="workspace"><img id="print" alt="შენი სამკაულების კოლაჟი" width="1080" height="1350"><div class="settings"><div class="papers">${['კრემისფერი','ბორდოსფერი','ცისფერი'].map((c,i)=>`<button aria-label="${c}" onclick="paper=${i};paint()" style="background:${papers[i][0]}"></button>`).join('')}</div><div id="slots"></div><button class="under" onclick="shuffle()">⤨ &nbsp; სხვა კომბინაცია</button><a id="download" class="btn" download="BIZU-my-edit.jpg">შენახვა &nbsp; ↓</a><span class="hint">ტელეფონზე სურათს თითი დააჭირე და გააჩერე შესანახად.</span></div></div></div>`)
+ paint()
+}
+const papers=[['#fff5e8','#62152c'],['#60172a','#ffe9d7'],['#e1edf1','#15364a']]
+function shuffle(){picks=[...data.keys()].sort(()=>Math.random()-.5).slice(0,3);paint()}
+function swap(j,i){const other=picks.indexOf(i);if(other>=0)picks[other]=picks[j];picks[j]=i;paint()}
+async function paint(){
+ const id=++edition,can=document.createElement('canvas'),ctx=can.getContext('2d'),[bg,ink]=papers[paper]
+ can.width=1080;can.height=1350;$('#download').removeAttribute('href')
+ document.querySelectorAll('.papers button').forEach((el,i)=>el.setAttribute('aria-pressed',i===paper))
+ $('#slots').innerHTML=picks.map((i,j)=>`<label><span>0${j+1}</span><select aria-label="კადრი ${j+1}" onchange="swap(${j},+this.value)">${[...new Set([...fav,...sequence])].map(k=>`<option value="${k}" ${k===i?'selected':''}>${fav.includes(k)?'♥ ':''}${data[k].n}</option>`).join('')}</select></label>`).join('')
+ const images=await Promise.all(picks.map(async i=>{let im=new Image;im.src=src(views[i][0]);await im.decode();return im}))
+ if(id!==edition||!$('#print'))return
+ ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1350)
+ ctx.fillStyle=ink;ctx.textAlign='center'
+ ctx.font='108px Georgia';ctx.fillText('BIZU',540,134)
+ ctx.font='23px Arial';ctx.fillText('T B I L I S I',155,110);ctx.fillText('M Y    E D I T',916,110)
+ const frame=(x,y,w,h,i)=>{
+ let m=images[i],s=Math.max(w/m.width,h/m.height)
+ ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.drawImage(m,x+(w-m.width*s)/2,y+(h-m.height*s)/2,m.width*s,m.height*s);ctx.restore()
+ }
+ frame(44,182,592,978,0);frame(655,182,381,477,1);frame(655,678,381,482,2)
+ ctx.font='italic 48px Georgia';ctx.fillText(picks.map(i=>data[i].n).join('   ·   '),540,1244,978)
+ ctx.font='22px Arial';ctx.fillText('✦     B I Z U    J E W E L R Y     ✦',540,1311)
+ const jpg=can.toDataURL('image/jpeg',.95)
+ $('#print').src=jpg
+ $('#download').href=jpg
+}
+function polish(){
+ reading()
+ if($('.hero')){
+ const banner=$('.hero')
+ banner.insertAdjacentHTML('beforeend','<span class="glint" aria-hidden="true"></span><div class="ticks">'+[0,1,2].map(i=>'<button aria-label="ბანერი '+(i+1)+'" onclick="change('+i+')"></button>').join('')+'</div>')
+ let start;banner.ontouchstart=e=>start=e.touches[0].clientX
+ banner.ontouchend=e=>{let dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>50)change(slide-Math.sign(dx))}
+ }
+ if($('.tools'))$('.tools').insertAdjacentHTML('afterbegin',mixButton)
+ if($('#large'))inspectDetail()
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash===location.hash))
+}
+
+function render(){drawPage();polish()}
 onhashchange=()=>{render();scrollTo(0,0)};counter();render()
