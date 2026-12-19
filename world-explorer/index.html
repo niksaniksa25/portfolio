@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World Explorer — აღმოაჩინე მსოფლიო</title>
+<meta name="description" content="აღმოაჩინე ქვეყნები, შეადარე, შეინახე რჩეულები და შეამოწმე ცოდნა გეოგრაფიულ ქვიზში.">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+<a class="brand" href="#home">
+<svg width="37" height="37" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6">
+<circle cx="20" cy="20" r="18"/>
+<path d="M3 20H37M20 2C8 10 8 30 20 38C32 30 32 10 20 2M6 11Q20 18 34 11M6 29Q20 22 34 29"/>
+</svg>World<span>Explorer</span>
+</a>
+<nav id="navigation">
+<a href="#destinations">ქვეყნები</a>
+<a href="#compare">შედარება</a>
+<a href="#quiz">ქვიზი</a>
+<a href="#map">რუკა</a>
+</nav>
+<button id="favNav" class="outline">
+</button>
+<button id="menu" aria-label="მენიუ">☰</button>
+</header>
+<main>
+<section class="hero" id="home">
+<div id="cover">
+</div>
+<div class="heroShade">
+</div>
+<div class="heroInner">
+<div class="eyebrow">WORLD EXPLORER &nbsp; / &nbsp; TRAVEL ATLAS</div>
+<h1>აღმოაჩინე<br>
+<em>სამყარო</em>
+</h1>
+<p>შეისწავლე 12 ქვეყანა, შეადარე ერთმანეთს და შეამოწმე შენი ცოდნა გეოგრაფიულ ქვიზში.</p>
+<a class="primary" href="#destinations">მოგზაურობის დაწყება　↘</a>
+<button id="random">⚄　შემთხვევითი ქვეყანა</button>
+</div>
+<div class="slider">
+<button id="prev" aria-label="წინა ფოტო">←</button>
+<button id="next" aria-label="შემდეგი ფოტო">→</button>
+<span id="count">
+</span>
+<div class="track">
+<div>
+</div>
+</div>
+<button id="place">
+</button>
+</div>
+</section>
+<section id="destinations" class="section">
+<div class="sectionTop">
+<div>
+<div class="eyebrow dark">01 / DESTINATIONS</div>
+<h2>სად იმოგზაურებ <em>დღეს?</em>
+</h2>
+<p class="muted">აირჩიე ქვეყანა და აღმოაჩინე საინტერესო ფაქტები.</p>
+</div>
+<span class="tinyLabel" id="resultCount">
+</span>
+</div>
+<div class="tools">
+<input id="search" aria-label="ძებნა" type="search" placeholder="ქვეყანა ან დედაქალაქი…">
+<div id="filters" class="filters">
+</div>
+</div>
+<div id="cards" class="cards">
+</div>
+</section>
+<section class="feature" id="compare">
+<div>
+<div class="eyebrow">02 / COMPARE</div>
+<h2>ორი ქვეყანა.<br>
+<em>ერთი შედარება.</em>
+</h2>
+<p>შეადარე მოსახლეობა, ფართობი და სხვა მონაცემები.</p>
+<div class="compareControls">
+<select id="countryA" aria-label="პირველი ქვეყანა">
+</select>
+<span>VS</span>
+<select id="countryB" aria-label="მეორე ქვეყანა">
+</select>
+</div>
+<div id="comparison" class="comparison">
+</div>
+</div>
+<div class="featurePhoto" role="img" aria-label="მთები და ტბა">
+</div>
+</section>
+<section class="section quizSection" id="quiz">
+<div class="eyebrow dark">03 / TEST YOUR KNOWLEDGE</div>
+<h2>რამდენად კარგად <em>იცნობ მსოფლიოს?</em>
+</h2>
+<p class="muted">10 შეკითხვა. 4 პასუხი. ერთი მიზანი — გაიგო მეტი!</p>
+<div class="quizBox">
+<div id="quizBody">
+</div>
+</div>
+</section>
+<section class="section mapSection" id="map">
+<div class="eyebrow dark">04 / EXPLORE THE MAP</div>
+<h2>მსოფლიო <em>რუკაზე</em>
+</h2>
+<p class="muted">დააჭირე ნიშნულს და ნახე ქვეყანა რუკაზე. რუკას ინტერნეტი სჭირდება.</p>
+<div class="mapLayout">
+<div id="mapPins" class="mapPins">
+</div>
+<iframe id="mapFrame" title="ქვეყნის რუკა" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox=-12%2C35%2C35%2C60&layer=mapnik">
+</iframe>
+</div>
+</section>
+</main>
+<footer>
+<strong>✦ WORLD<span>EXPLORER</span>
+</strong>
+<p>შექმნილია ცნობისმოყვარე მოგზაურებისთვის • სასწავლო პროექტი</p>
+<a href="#home">ზემოთ ↑</a>
+</footer>
+<dialog id="details">
+<button class="close" id="closeDetails" aria-label="დახურვა">✕</button>
+<div id="detailsBody">
+</div>
+</dialog>
+<script src="script.js">
+</script>
+</body>
+</html>
