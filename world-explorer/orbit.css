@@ -1,0 +1,54 @@
+:root{--lime:#8bffdc;--sand:#f4f8f8}
+.nav{border-color:#b0dbff20}
+.hero{height:96svh;min-height:740px;max-height:1100px;background:radial-gradient(ellipse at 76% 50%,#15447b88,transparent 45%),radial-gradient(ellipse at 26% 110%,#37225b80,transparent 48%),linear-gradient(125deg,#030916,#091833 67%,#07091b);isolation:isolate}
+#sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.heroInner{margin:0 0 0 7%;width:43%}
+.hero h1{font-size:clamp(56px,6.9vw,125px);line-height:1.15}
+.hero h1 em{background:linear-gradient(100deg,#a4ffe0,#67dbff 65%,#b6b1ff);background-clip:text;color:transparent}
+.hero p{color:#c1cfe4;max-width:415px;font-size:16px}
+.primary{background:linear-gradient(110deg,#9dffdd,#75e1fc);box-shadow:0 10px 42px #68e7e626;color:#062136}
+#random{margin:18px 0 0 10px}
+.space{position:absolute;right:4%;top:49%;transform:translateY(-50%);width:min(47vw,65svh,740px);min-width:380px;aspect-ratio:1;display:grid;place-items:center}
+#sphere{position:relative;width:91%;aspect-ratio:1;border-radius:50%;background:#0d3164;box-shadow:0 0 3px 1px #c5faff,0 0 16px #36baff99,0 0 65px #207eff8a,0 0 145px #1244be80}
+#sphere:before,#sphere:after{content:"";position:absolute;inset:-6%;border:1px solid #a9e6ff30;border-radius:50%;pointer-events:none}
+#sphere:after{inset:-12%;border:1px dashed #a9e6ff22}
+#earth,#pins{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;touch-action:none}
+#earth{cursor:grab}
+#earth:active{cursor:grabbing}
+#pins{pointer-events:none}
+.pin{position:absolute;width:22px;height:22px;transform:translate(-50%,-50%);border:none;background:none;padding:0;pointer-events:auto;touch-action:none}
+.pin:before{content:"";display:block;margin:auto;width:8px;height:8px;border-radius:50%;background:#eaffff;border:1px solid #086e84;box-shadow:0 0 0 4px #26f9e45e,0 0 14px 4px #26f9e4}
+.pin:after{display:none;content:attr(aria-label);position:absolute;bottom:26px;left:50%;transform:translateX(-50%);padding:7px 13px;background:#031427df;color:white;font-size:12px;border:1px solid #97ffec70;border-radius:12px;white-space:nowrap}
+.pin:hover,.pin:focus-visible{z-index:5}
+.pin:hover:after,.pin:focus-visible:after,.pin.home:after{display:block}
+.pin.home:before{background:#fff0a4;box-shadow:0 0 0 4px #ffbd3d60,0 0 16px #ffc844}
+#pins:has(:hover) .home:not(:hover):after{display:none}
+.controls{position:absolute;top:calc(100% + 12px);display:flex;align-items:center;gap:14px;color:#d7e6fc;font-size:12px;white-space:nowrap}
+.controls button{background:#95bbfb10;border:1px solid #9cbad555;color:white;width:36px;height:36px;border-radius:50%;font-size:17px}
+.controls button:hover{background:#347c91}
+.slider{right:auto;bottom:6%;gap:10px}
+#cover{position:static;width:50px;height:44px;border-radius:12px;animation:none;margin-left:10px}
+.track{width:60px}
+#place{font-size:12px;padding:0}
+.hero.large{position:fixed;inset:0;z-index:20;min-height:0;max-height:none;height:100dvh;display:grid;place-items:center}
+.large .heroInner,.large .slider{display:none}
+.large .space{position:relative;right:auto;top:auto;transform:translateY(-25px);width:min(88vw,78dvh);min-width:0}
+body:has(.large){overflow:hidden}
+@media(max-width:1150px){.track,#count{display:none}.slider{bottom:4%}.space{right:3%;min-width:0}.heroInner{width:44%}#random{display:block;margin-left:0}}
+@media(max-width:800px){
+.hero{height:auto;max-height:none;min-height:0;flex-direction:column;padding:104px 0 28px}
+.heroInner{width:92%;text-align:center;margin:0;display:contents}
+.hero h1{font-size:clamp(36px,9vw,58px);text-align:center;margin:0 0 10px}
+.hero .eyebrow{margin-bottom:12px;font-size:10px;letter-spacing:2px}
+.hero .eyebrow:before{display:none}
+.hero p{font-size:13px;line-height:1.6;margin:0 auto;width:85%;text-align:center}
+.space{order:1;position:relative;right:auto;top:auto;transform:none;width:min(85vw,420px);margin:22px auto 58px}
+.primary,#random,.slider{order:2}
+.controls{top:calc(100% + 6px);font-size:11px;gap:8px}
+.slider{position:relative;bottom:auto;left:auto;max-width:96%;margin:25px auto 0;gap:6px}
+.slider button:not(#place){width:34px;height:34px;font-size:16px}
+#cover{margin:0 3px;width:38px;height:36px}
+#place{font-size:11px}
+.hero.large{padding:0}.large .space{margin:0}
+.pin:after{font-size:10px;padding:5px 7px}
+}

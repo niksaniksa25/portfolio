@@ -6,7 +6,9 @@
 <title>World Explorer — აღმოაჩინე მსოფლიო</title>
 <meta name="description" content="აღმოაჩინე ქვეყნები, შეადარე, შეინახე რჩეულები და შეამოწმე ცოდნა გეოგრაფიულ ქვიზში.">
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=orbit">
+<link rel="preload" as="image" href="earth.jpg">
+<link rel="stylesheet" href="orbit.css?v=orbit">
 </head>
 <body>
 <header class="nav">
@@ -28,16 +30,24 @@
 </header>
 <main>
 <section class="hero" id="home">
-<div id="cover">
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="space">
+<div id="sphere">
+<canvas id="earth" tabindex="0" role="group" aria-label="დედამიწა. დასატრიალებლად გადაადგილე თითი ან გამოიყენე ისრები"></canvas>
+<div id="pins"></div>
 </div>
-<div class="heroShade">
+<div class="controls">
+<button id="spin" title="ბრუნვის შეჩერება">Ⅱ</button>
+<span>360°　გადაათრიე და დაატრიალე</span>
+<button id="expand" aria-label="გლობუსის გადიდება">⛶</button>
+</div>
 </div>
 <div class="heroInner">
-<div class="eyebrow">WORLD EXPLORER &nbsp; / &nbsp; TRAVEL ATLAS</div>
+<div class="eyebrow">INTERACTIVE ATLAS　 /　 3D</div>
 <h1>აღმოაჩინე<br>
 <em>სამყარო</em>
 </h1>
-<p>შეისწავლე 12 ქვეყანა, შეადარე ერთმანეთს და შეამოწმე შენი ცოდნა გეოგრაფიულ ქვიზში.</p>
+<p>დაატრიალე დედამიწა და აირჩიე მანათობელი წერტილი. აღმოაჩინე 12 ქვეყანა ექვს კონტინენტზე.</p>
 <a class="primary" href="#destinations">მოგზაურობის დაწყება　↘</a>
 <button id="random">⚄　შემთხვევითი ქვეყანა</button>
 </div>
@@ -50,7 +60,7 @@
 <div>
 </div>
 </div>
-<button id="place">
+<div id="cover"></div><button id="place">
 </button>
 </div>
 </section>
@@ -127,7 +137,8 @@
 <div id="detailsBody">
 </div>
 </dialog>
-<script src="script.js">
+<script src="script.js?v=orbit">
 </script>
+<script src="globe.js?v=orbit"></script>
 </body>
 </html>

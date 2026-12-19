@@ -100,7 +100,7 @@ function slide(step) {
   current = (current + step + slides.length) % slides.length;
   const [id,label] = slides[current];
   const country = countries[id];
-  $('#cover').style.backgroundImage = 'url("'+photo(country).replace('900','1920')+'")';
+  $('#cover').style.backgroundImage = 'url("'+photo(country).replace('w=900','w=160')+'")';
   $('#place').textContent = '⌖　'+label+'　↗';
   $('#place').onclick = () => openDetails(country);
   $('#count').textContent = '0'+(current+1)+'　/　04';
