@@ -19,7 +19,7 @@ const data=[
 ['p42','Cloud',2,3,'751354','თეთრი მრგვალი ბეჭედი პატარა ფერადი ცენტრით. შეუხამე ცივ პასტელურ ტონებს.',0],
 ].map(([img,n,t,c,id,d,s],i)=>({img,n,t,c,id:'https://www.facebook.com/photo/?fbid=12221'+(id.length===7?'':img===10||img===11?'6':'5')+id+'608186',d,s,i}))
 const src=img=>img+(String(img).startsWith('p')?'.webp':'.jpg')
-const views=[[14,26],[17,'p43','p48','p51'],[15,'p46',20,'p1'],[27,'p50',10,'p47'],['p44','p4',16,'p46'],[10,11],[26,14],['p0',18,'p3','p46','p1'],[11,'p42'],[27,'p49'],['p45','p2','p46','p1'],['p42',11],['p48','p47','p49'],['p43',10],['p48','p43','p49'],['p42',11]]
+const views=[[14,26],[17,'p43','p48','p51','p112'],[15,'p46',20,'p1'],[27,'p50',10,'p47','p115'],['p44','p4',16,'p46'],[10,11,'p118'],[26,14],['p0',18,'p3','p46','p1'],[11,'p42'],[27,'p49'],['p45','p2','p46','p1'],['p42',11],['p48','p47','p49'],['p43',10],['p48','p43','p49','p115'],['p42',11]]
 const palette=['','#e77780','#19a5b6','#fff','#242021','#dca43d','#b7bac0','#b52132','linear-gradient(45deg,#efa12e,#e95284,#56b2cf)']
 const sequence=[0,12,4,3,10,13,7,1,2,8,6,9,14,5,11,15]
 const dot=c=>'<i class="sw" style="background:'+palette[c]+'"></i>'
@@ -75,8 +75,21 @@ function view(i,j){
  $('#position').textContent=(current+1)+' / '+list.length
 }
 function zoom(){modal('<img class="zoom" alt="სამკაულის ახლო ხედი" src="'+$('#large').src+'">')}
+const album=['p114','p44','p106','p117','p110','p45','p119','p113','p48','p111','p51','p108','p112','p46','p47','p109','p118','p116','p107','p115','p2','p49','p1','p42','p3','p50','p4','p43','p0',14,17,15,26,10,18,20,16,27,11,19]
+function albumGrid(items){return items.map((img,i)=>`<button class="shot" aria-label="ფოტოს ნახვა ${i+1}" onclick="openAlbum(${i})"><img loading="lazy" src="${src(img)}" alt="BIZU · კოლექცია ${i+1}"></button>`).join('')}
+function albumSection(full){return `<section class="wrap album">${full?back:''}<div class="row"><h2>გალერეა <em>(${album.length})</em></h2>${full?'<small>BIZU / LOOKBOOK</small>':'<a class="under" href="#gallery">ყველა ფოტო →</a>'}</div><div class="grid">${albumGrid(full?album:album.slice(0,6))}</div></section>`}
+let albumIndex=0
+function openAlbum(index){
+ albumIndex=(index+album.length)%album.length
+ modal(`<div class="viewer"><img alt="BIZU №${albumIndex+1}" src="${src(album[albumIndex])}"><div class="pager"><button aria-label="წინა კადრი" onclick="openAlbum(albumIndex-1)">‹</button><span>${albumIndex+1} / ${album.length}</span><button aria-label="შემდეგი კადრი" onclick="openAlbum(albumIndex+1)">›</button></div></div>`)
+ let x;const im=$('.viewer img')
+ im.ontouchstart=e=>x=e.touches[0].clientX
+ im.ontouchend=e=>{let dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>38)openAlbum(albumIndex-Math.sign(dx))}
+}
+dlg.addEventListener('keydown',e=>{if($('.viewer')&&['ArrowLeft','ArrowRight'].includes(e.key))openAlbum(albumIndex+(e.key==='ArrowLeft'?-1:1))})
 function render(){
 dlg.close();let r=location.hash.slice(1),p=data.find(x=>r==='item-'+x.i);document.title='BIZU · '+(p?.n||'ქართული სამკაულები')
+if(r==='gallery'){main.innerHTML=albumSection(true);return}
 if(p){
 main.innerHTML=`<section class="wrap detail">${back} <span class="crumb"> / &nbsp; ${types[p.t]} &nbsp; / &nbsp; ${p.n}</span>
 <div class="split"><div class="gallery"><div class="thumbs">${views[p.i].map((img,j)=>`<button aria-label="ფოტო ${j+1}" onclick="view(${p.i},${j})"><img src="${src(img)}" alt=""></button>`).join('')}</div>
@@ -92,6 +105,6 @@ let x;$('#large').ontouchstart=e=>x=e.touches[0].clientX;$('#large').ontouchend=
 return}
 if(['contact','about'].includes(r)){main.innerHTML=`<section class="wrap">${back}<div class="split"><img class="feature" src="${r==='about'?'p47.webp':'19.jpg'}" alt="BIZU"><div class="story"><small>TBILISI · GEORGIA</small>${r==='about'?`<h1>BIZU</h1><p>ქართული ხელნაკეთი სამკაულების ბრენდის იდეა პარიზში მოგზაურობისას დაიბადა. სალომე კაპანაძისა და ანუშკა ხაჩიძის კოლექციებში მკვეთრი ფერები და გრაფიკული ფორმები ერთმანეთს ხვდება.</p><p>თვალის ფორმის საყურე თუ ფირუზისფერი ყვავილი? დაიწყე იმ ფერით, რომელსაც ხშირად ატარებ.</p><button class="btn" onclick="guide()">✧ შემირჩიე სამკაული</button><a href="#contact">სად გვიპოვი →</a>`:`<h2>კონტაქტი</h2><a href="https://www.google.com/maps/search/?api=1&query=Galleria+Tbilisi">გალერია თბილისი · I სართული ↗</a><a href="tel:+995595886633">+995 595 88 66 33</a><a href="mailto:info@bizucollection.com">info@bizucollection.com</a><a href="${wa}">WhatsApp ↗</a><a href="https://m.me/bizujewelry">Messenger ↗</a><a href="https://www.instagram.com/bizu.collection/">Instagram · @bizu.collection ↗</a>`}</div></div></section>`;return}
 main.innerHTML=(r?'':`<section class="hero"><small>BIZU JEWELRY</small><h1 id="headline"></h1><p id="subtitle"></p><div class="actions"><a href="#all" id="go" class="btn">ნახე კოლექცია <b>→</b></a><button class="under" onclick="guide()">✧ შემირჩიე სამკაული</button></div><div class="pager"><button aria-label="წინა ბანერი" onclick="change(slide-1)">‹</button><span id="step"></span><button aria-label="შემდეგი ბანერი" onclick="change(slide+1)">›</button></div></section>`)+`<section class="wrap"><div class="row"><h2>${r==='saved'?'რჩეულები':'კოლექცია'} <em id="count"></em></h2><div class="tools"><button onclick="filters()"><svg viewBox="0 0 24 24"><path d="M2 7h6m4 0h10M2 17h12m4 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></svg><span id="f"></span></button><select aria-label="დალაგება" onchange="order=+this.value;grid()"><option value="0">დალაგება</option><option value="1">ფასი ↑ ზრდადობით</option><option value="-1">ფასი ↓ კლებადობით</option></select></div></div><div class="bar"><div class="filters" id="tabs"></div><div id="swatches"></div></div><p class="note" id="note"></p><div class="grid" id="results"></div><p class="note caption">კონცეფციის დემო · მოდელების სახელები პირობითია. კატალოგის ფოტოები — BIZU. მთავარი ბანერი შექმნილია AI-ით. ფასი და მარაგი დააზუსტე მაღაზიასთან.</p></section>`
-if(!r)change(slide);$('.tools select').value=order;grid()
+if(!r){change(slide);main.insertAdjacentHTML('beforeend',albumSection(false))}$('.tools select').value=order;grid()
 }
 onhashchange=()=>{render();scrollTo(0,0)};counter();render()
